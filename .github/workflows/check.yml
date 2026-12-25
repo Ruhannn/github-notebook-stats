@@ -22,3 +22,10 @@ jobs:
                   svg = ET.parse(f'profile/{card}-{theme}.svg')
                   assert svg.find('{*}desc').text
           PY
+      - name: Save public profile previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: notebook-cards
+          path: profile/*.svg
+          if-no-files-found: error
+          retention-days: 7
