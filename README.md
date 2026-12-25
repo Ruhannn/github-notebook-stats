@@ -5,12 +5,12 @@ Add handwritten streak and language cards to your GitHub profile. They update da
 **No personal token needed for public stats.** GitHub Actions provides a built-in token, and the action uses your repository owner’s username.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="examples/stats-dark.svg">
-  <img src="examples/stats-light.svg" width="100%" alt="Ruhannn’s total contributions, current streak and longest streak">
+  <source media="(prefers-color-scheme: dark)" srcset="examples/Ruhannn/stats-dark.svg">
+  <img src="examples/Ruhannn/stats-light.svg" width="100%" alt="Ruhannn’s total contributions, current streak and longest streak">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="examples/top-langs-dark.svg">
-  <img src="examples/top-langs-light.svg" width="100%" alt="Ruhannn’s top languages by code size">
+  <source media="(prefers-color-scheme: dark)" srcset="examples/Ruhannn/top-langs-dark.svg">
+  <img src="examples/Ruhannn/top-langs-light.svg" width="100%" alt="Ruhannn’s top languages by code size">
 </picture>
 
 Example: [@Ruhannn](https://github.com/Ruhannn) · [Quick start](#quick-start) · [Options](#options)
