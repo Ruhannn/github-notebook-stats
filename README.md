@@ -8,6 +8,7 @@ Add handwritten streak and language cards to your GitHub profile. They update da
   <source media="(prefers-color-scheme: dark)" srcset="examples/Ruhannn/stats-dark.svg">
   <img src="examples/Ruhannn/stats-light.svg" width="100%" alt="Ruhannn’s total contributions, current streak and longest streak">
 </picture>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="examples/Ruhannn/top-langs-dark.svg">
   <img src="examples/Ruhannn/top-langs-light.svg" width="100%" alt="Ruhannn’s top languages by code size">
@@ -62,6 +63,7 @@ Add this to your profile `README.md` and commit. Want just one card? Keep only i
   <source media="(prefers-color-scheme: dark)" srcset="profile/stats-dark.svg">
   <img src="profile/stats-light.svg" width="100%" alt="GitHub contributions and streaks">
 </picture>
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/top-langs-dark.svg">
   <img src="profile/top-langs-light.svg" width="100%" alt="Top languages by code size">

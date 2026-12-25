@@ -39,7 +39,7 @@ def badge_ink(color):
 
 def language_items(item, languages, labels):
     if not labels:
-        return '  <text x="420" y="115" font-size="22">No language data</text>'
+        return '  <text x="420" y="96" font-size="22">No language data</text>'
 
     margin = 38
     content_width = 840 - 2 * margin

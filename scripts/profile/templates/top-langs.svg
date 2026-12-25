@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="148" viewBox="0 0 840 148" role="img" aria-labelledby="title description">
   <title id="title">What I write</title>
   <desc id="description">$description</desc>
   <metadata>$license</metadata>
@@ -6,7 +6,7 @@
     @font-face { font-family: PatrickHand; src: url(data:font/woff2;base64,$font) format('woff2'); }
     text { text-anchor: middle; font-family: PatrickHand, cursive; }
     svg { fill: $label; }
-    .heading { text-anchor: start; fill: $ink; font-size: 34px; font-weight: bold; }
+    .heading { text-anchor: start; fill: $ink; font-size: 26px; font-weight: bold; }
     .swatch { stroke: $neutral; stroke-opacity: .5; }
   </style>
   <defs>
@@ -14,8 +14,8 @@
       <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/>
     </filter>
   </defs>
-  <rect width="840" height="196" rx="12" fill="$paper"/>
-  <rect width="840" height="196" rx="12" filter="url(#grain)" opacity=".055"/>
-  <text class="heading" x="38" y="55">What I write</text>
+  <rect width="840" height="148" rx="12" fill="$paper"/>
+  <rect width="840" height="148" rx="12" filter="url(#grain)" opacity=".055"/>
+  <text class="heading" x="38" y="42">What I write</text>
 $items
 </svg>
