@@ -10,7 +10,7 @@ inputs:
     description: Optional read token for private repositories. Defaults to the workflow token.
     required: false
   output-dir:
-    description: Directory in the caller's workspace for stats-{light,dark}.svg and top-langs-{light,dark}.svg.
+    description: Workspace directory for light and dark stats and language cards in both sizes.
     required: false
     default: profile
   hide:

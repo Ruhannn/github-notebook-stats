@@ -1,4 +1,4 @@
-"""Generate all four cards with python3 -m scripts.profile."""
+"""Generate desktop and mobile cards with python3 -m scripts.profile."""
 
 import os
 from datetime import datetime, timezone

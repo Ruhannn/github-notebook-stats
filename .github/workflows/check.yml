@@ -17,7 +17,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from xml.etree import ElementTree as ET
-          for card in ('stats', 'top-langs'):
+          for card in ('stats', 'top-langs', 'stats-mobile', 'top-langs-mobile'):
               for theme in ('light', 'dark'):
                   svg = ET.parse(f'profile/{card}-{theme}.svg')
                   assert svg.find('{*}desc').text

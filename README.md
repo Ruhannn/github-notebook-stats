@@ -5,11 +5,15 @@ Add handwritten streak and language cards to your GitHub profile. They update da
 **No personal token needed for public stats.** GitHub Actions provides a built-in token, and the action uses your repository owner’s username.
 
 <picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="examples/Ruhannn/stats-mobile-dark.svg">
+  <source media="(max-width: 560px)" srcset="examples/Ruhannn/stats-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="examples/Ruhannn/stats-dark.svg">
   <img src="examples/Ruhannn/stats-light.svg" width="100%" alt="Ruhannn’s total contributions, current streak and longest streak">
 </picture>
 
 <picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="examples/Ruhannn/top-langs-mobile-dark.svg">
+  <source media="(max-width: 560px)" srcset="examples/Ruhannn/top-langs-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="examples/Ruhannn/top-langs-dark.svg">
   <img src="examples/Ruhannn/top-langs-light.svg" width="100%" alt="Ruhannn’s top languages by code size">
 </picture>
@@ -46,25 +50,31 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add profile/{stats,top-langs}-{light,dark}.svg
+          git add profile/{stats,top-langs}{,-mobile}-{light,dark}.svg
           git diff --cached --quiet && exit 0
           git commit -m 'Update notebook cards'
           git push
 ```
 
-The first run starts when you commit the file. Check **Actions → Update notebook**. Once it finishes, you’ll see four SVGs in `profile/`.
+The first run starts when you commit the file. Check **Actions → Update notebook**. Once it finishes, you’ll see eight SVGs in `profile/`: light and dark versions of both cards for desktop and mobile.
 
 ### 2. Paste the cards into your README
 
-Add this to your profile `README.md` and commit. Want just one card? Keep only its `<picture>` block.
+Add this to your profile `README.md` and commit. Screens up to 560px wide get larger labels and wrapping badges. To show one card, keep its `<picture>` block.
+
+Already using v1? Update the `git add` line above and run the workflow before adding the mobile sources.
 
 ```html
 <picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="profile/stats-mobile-dark.svg">
+  <source media="(max-width: 560px)" srcset="profile/stats-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/stats-dark.svg">
   <img src="profile/stats-light.svg" width="100%" alt="GitHub contributions and streaks">
 </picture>
 
 <picture>
+  <source media="(max-width: 560px) and (prefers-color-scheme: dark)" srcset="profile/top-langs-mobile-dark.svg">
+  <source media="(max-width: 560px)" srcset="profile/top-langs-mobile-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="profile/top-langs-dark.svg">
   <img src="profile/top-langs-light.svg" width="100%" alt="Top languages by code size">
 </picture>

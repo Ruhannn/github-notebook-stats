@@ -1,8 +1,8 @@
   <g fill="$color">
     <rect class="swatch" x="$bar_x" y="61" width="$bar_width" height="16" rx="4"/>
-    <g transform="translate($badge_x 96)">
+    <g transform="translate($badge_x $badge_y)">
       <rect x="3" y="3" width="$width" height="28" rx="6" fill="#1a1b27" opacity=".22"/>
       <rect class="swatch" width="$width" height="28" rx="6"/>
-      <text fill="$badge_ink" x="$center" y="20" font-size="$font_size" font-weight="bold">$name</text>
+      <text fill="$badge_ink" x="$center" y="19.5" font-size="$font_size">$name</text>
     </g>
   </g>

@@ -37,36 +37,52 @@ def badge_ink(color):
     return '#000000' if (luminance + 0.05) / 0.05 >= 1.05 / (luminance + 0.05) else '#ffffff'
 
 
-def language_items(item, languages, labels):
+def badge_layout(labels, available, mobile):
+    gap = 8 if mobile else 12
+    size = 16 if mobile else 17
+    rows = [[]]
+    for label in labels:
+        width = 18 + 7 * len(label) if mobile else 24 + 8 * len(label)
+        row = rows[-1]
+        # Start another row before phone labels would shrink below 15px.
+        if mobile and row and (sum(row) + width) * 15 > (available - gap * len(row)) * size:
+            rows.append([])
+        rows[-1].append(width)
+
+    for index, row in enumerate(rows):
+        scale = (available - gap * (len(row) - 1)) / sum(row)
+        if not mobile or len(row) == 1:
+            scale = min(1, scale)
+        x = 0
+        for width in row:
+            yield x, 96 + index * 40, width * scale, size * min(1, scale)
+            x += width * scale + gap
+
+
+def language_items(item, languages, labels, width, margin, mobile):
     if not labels:
-        return '  <text x="420" y="96" font-size="22">No language data</text>'
+        return '  <text x="50%" y="96" font-size="22">No language data</text>', 148
 
-    margin = 38
-    content_width = 840 - 2 * margin
-    bar_gap, badge_gap = 4, 12
-    gaps = len(labels) - 1
-    bar_width = content_width - bar_gap * gaps
-    widths = [24 + 8 * len(label) for label in labels]
-    scale = min(1, (content_width - badge_gap * gaps) / sum(widths))
-
+    available = width - 2 * margin
+    bar_gap = 4
+    bar_width = available - bar_gap * (len(labels) - 1)
     fragments = []
-    bar_x = badge_x = margin
-    for (name, share, color), label, width in zip(languages, labels, widths):
+    bar_x = margin
+    layout = badge_layout(labels, available, mobile)
+    for (name, share, color), label, (x, y, badge_width, size) in zip(languages, labels, layout):
         if not color:
             # GitHub has no assigned color for some languages. Keep it stable across ranks.
             color = f'#{crc32(name.encode()) & 0xffffff:06x}'
         segment = bar_width * share
-        width *= scale
         fragments.append(item.substitute(
             name=escape(label), color=color,
             bar_x=f'{bar_x:.2f}', bar_width=f'{segment:.2f}',
-            badge_x=f'{badge_x:.2f}', width=f'{width:.2f}', center=f'{width / 2:.2f}',
-            badge_ink=badge_ink(color),
-            font_size=f'{19 * scale:.2f}',
+            badge_x=f'{margin + x:.2f}', badge_y=y, width=f'{badge_width:.2f}',
+            center=f'{badge_width / 2:.2f}', badge_ink=badge_ink(color),
+            font_size=f'{size:.2f}',
         ))
         bar_x += segment + bar_gap
-        badge_x += width + badge_gap
-    return ''.join(fragments).rstrip()
+    return ''.join(fragments).rstrip(), y + 28 + 24
 
 
 def render_cards(login, stats, languages):
@@ -76,15 +92,20 @@ def render_cards(login, stats, languages):
     language_card = template('top-langs.svg')
     item = template('language.svg')
     labels = [f'{name} {share:.2%}' for name, share, _ in languages]
-    items = language_items(item, languages, labels)
     description = ('Top languages by code size: ' + ', '.join(labels)
                    if labels else 'No language data')
 
-    for mode, theme in THEMES.items():
-        yield f'stats-{mode}.svg', stats_card.substitute(
-            font=font, license=license_text, login=escape(login), **theme, **stats
-        )
-        yield f'top-langs-{mode}.svg', language_card.substitute(
-            font=font, license=license_text, **theme, description=escape(description),
-            items=items,
-        )
+    for suffix, width, margin in [('', 840, 38), ('-mobile', 360, 16)]:
+        mobile = bool(suffix)
+        items, height = language_items(item, languages, labels, width, margin, mobile)
+        for mode, theme in THEMES.items():
+            yield f'stats{suffix}-{mode}.svg', stats_card.substitute(
+                font=font, license=license_text, login=escape(login), **theme, **stats,
+                width=width, center=width // 2, column=width // 3, half_column=width // 6,
+                value_size=31 if mobile else 36, label_size=18 if mobile else 22,
+                total_label='Contributions' if mobile else 'Total contributions',
+            )
+            yield f'top-langs{suffix}-{mode}.svg', language_card.substitute(
+                font=font, license=license_text, **theme, description=escape(description),
+                items=items, width=width, height=height, margin=margin,
+            )
