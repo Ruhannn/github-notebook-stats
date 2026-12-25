@@ -72,6 +72,8 @@ The workflow checks for updates daily at 05:17 UTC and commits only changed card
 
 ## Options
 
+Each bar segment and badge uses the language’s GitHub color, even when its rank changes. If GitHub has no color for a language, the action picks a consistent color from its name.
+
 All inputs are optional. To hide a language, add `with:` under the action step:
 
 ```yaml

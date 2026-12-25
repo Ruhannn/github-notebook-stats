@@ -4,10 +4,10 @@
   <metadata>$license</metadata>
   <style>
     @font-face { font-family: PatrickHand; src: url(data:font/woff2;base64,$font) format('woff2'); }
-    text { text-anchor: middle; font-family: PatrickHand, cursive; fill: $label; }
+    text { text-anchor: middle; font-family: PatrickHand, cursive; }
+    svg { fill: $label; }
     .heading { text-anchor: start; fill: $ink; font-size: 34px; font-weight: bold; }
-    .badge { font-weight: bold; fill: #1a1b27; }
-    .neutral { fill: $paper; }
+    .swatch { stroke: $neutral; stroke-opacity: .5; }
   </style>
   <defs>
     <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">

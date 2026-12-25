@@ -10,7 +10,7 @@ query($login: String!) {
     repositories(first: 100, ownerAffiliations: OWNER, isFork: false) {
       nodes {
         languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-          edges { size node { name } }
+          edges { size node { name color } }
         }
       }
     }
@@ -26,9 +26,10 @@ def top_languages(github, hidden):
     # Upstream prepends each repository's languages, which breaks size ties.
     for repo in reversed(repos):
         for edge in repo['languages']['edges']:
-            name = edge['node']['name']
+            language = edge['node']
+            name = language['name']
             if name.casefold() not in excluded:
-                sizes[name] += edge['size']
+                sizes[name, language['color']] += edge['size']
     top = sizes.most_common(5)
     total = sum(size for _, size in top)
-    return [(name, size / total) for name, size in top if size]
+    return [(name, size / total, color) for (name, color), size in top if size]
