@@ -10,12 +10,12 @@
     .swatch { stroke: $neutral; stroke-opacity: .5; }
   </style>
   <defs>
-    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
-      <path d="M7 11h8M11 7v8" stroke="$ink" opacity=".12"/>
-    </pattern>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2"/>
+    </filter>
   </defs>
-  <rect width="840" height="196" rx="20" fill="$paper"/>
-  <rect width="840" height="196" rx="20" fill="url(#grid)"/>
+  <rect width="840" height="196" rx="12" fill="$paper"/>
+  <rect width="840" height="196" rx="12" filter="url(#grain)" opacity=".055"/>
   <text class="heading" x="38" y="55">What I write</text>
 $items
 </svg>
