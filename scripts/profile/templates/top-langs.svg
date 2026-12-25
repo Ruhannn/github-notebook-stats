@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196" role="img" aria-labelledby="title description">
+  <title id="title">What I write</title>
+  <desc id="description">$description</desc>
+  <metadata>$license</metadata>
+  <style>
+    @font-face { font-family: PatrickHand; src: url(data:font/woff2;base64,$font) format('woff2'); }
+    text { text-anchor: middle; font-family: PatrickHand, cursive; fill: $label; }
+    .heading { text-anchor: start; fill: $ink; font-size: 34px; font-weight: bold; }
+    .badge { font-weight: bold; fill: #1a1b27; }
+    .neutral { fill: $paper; }
+  </style>
+  <defs>
+    <pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M7 11h8M11 7v8" stroke="$ink" opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="840" height="196" rx="20" fill="$paper"/>
+  <rect width="840" height="196" rx="20" fill="url(#grid)"/>
+  <text class="heading" x="38" y="55">What I write</text>
+$items
+</svg>

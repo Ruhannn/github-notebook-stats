@@ -1,0 +1,8 @@
+  <g fill="$color">
+    <rect x="$bar_x" y="80" width="$bar_width" height="26" rx="6"/>
+    <g transform="translate($badge_x 131)">
+      <rect x="4" y="4" width="$width" height="34" rx="8" fill="#1a1b27" opacity=".22"/>
+      <rect width="$width" height="34" rx="8"/>
+      <text class="$badge_class" x="$center" y="23" font-size="$font_size">$name</text>
+    </g>
+  </g>

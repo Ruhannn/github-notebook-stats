@@ -1,0 +1,31 @@
+name: Notebook GitHub Stats
+description: Generate handwritten GitHub streak and top-language SVG cards in light and dark themes.
+author: Ruhannn
+
+inputs:
+  username:
+    description: GitHub user to display. Defaults to the calling repository's owner.
+    required: false
+  token:
+    description: Optional read token for private repositories. Defaults to the workflow token.
+    required: false
+  output-dir:
+    description: Directory in the caller's workspace for stats-{light,dark}.svg and top-langs-{light,dark}.svg.
+    required: false
+    default: profile
+  hide:
+    description: Comma-separated languages to exclude from the top five.
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - name: Generate notebook cards
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      env:
+        GITHUB_TOKEN: ${{ inputs.token || github.token }}
+        PROFILE_USERNAME: ${{ inputs.username || github.repository_owner }}
+        PROFILE_OUTPUT_DIR: ${{ inputs.output-dir }}
+        PROFILE_HIDE: ${{ inputs.hide }}
+      run: python3 -m scripts.profile
