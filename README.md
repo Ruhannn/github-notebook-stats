@@ -1,25 +1,33 @@
 # GitHub Notebook Stats
 
-Show your contribution streak and top languages on your GitHub profile. This GitHub Action saves light and dark SVGs in your repository. **No personal token is needed for public data.**
+Add handwritten streak and language cards to your GitHub profile. They update daily and switch between light and dark themes.
+
+**No personal token needed for public stats.** GitHub Actions provides a built-in token, and the action uses your repository owner’s username.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="examples/stats-dark.svg">
-  <img src="examples/stats-light.svg" width="100%" alt="Sample contribution total, current streak and longest streak for octocat">
+  <img src="examples/stats-light.svg" width="100%" alt="Ruhannn’s total contributions, current streak and longest streak">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="examples/top-langs-dark.svg">
-  <img src="examples/top-langs-light.svg" width="100%" alt="Sample language breakdown for octocat">
+  <img src="examples/top-langs-light.svg" width="100%" alt="Ruhannn’s top languages by code size">
 </picture>
 
-## Add the cards to your profile
+Example: [@Ruhannn](https://github.com/Ruhannn) · [Quick start](#quick-start) · [Options](#options)
 
-### 1. Create the workflow
+## Quick start
 
-In your [profile repository](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme) (`your-username/your-username`), save this as `.github/workflows/notebook.yml` on the default branch:
+### 1. Create one file
+
+Open your [profile repository](https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme). Its name matches your username, like [Ruhannn/Ruhannn](https://github.com/Ruhannn/Ruhannn).
+
+Choose **Add file → Create new file**. Name it `.github/workflows/notebook.yml`, paste the workflow below, and commit to your default branch. **Keep `Ruhannn/github-notebook-stats@v1` as written.** It points to the action, not the profile it displays.
 
 ```yaml
 name: Update notebook
 on:
+  push:
+    paths: ['.github/workflows/notebook.yml']
   workflow_dispatch:
   schedule:
     - cron: '17 5 * * *'
@@ -31,7 +39,7 @@ jobs:
   cards:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: Ruhannn/github-notebook-stats@v1
       - name: Save cards
         run: |
@@ -43,15 +51,11 @@ jobs:
           git push
 ```
 
-### 2. Generate your first cards
+The first run starts when you commit the file. Check **Actions → Update notebook**. Once it finishes, you’ll see four SVGs in `profile/`.
 
-Open **Actions → Update notebook → Run workflow**. Select the default branch and click **Run workflow**. When the run finishes, look for four SVGs in `profile/`.
+### 2. Paste the cards into your README
 
-The workflow runs daily at 05:17 UTC. The action generates the files; the **Save cards** step commits them only when they change. If the push fails, check that your repository allows Actions to write to the default branch.
-
-### 3. Display the cards
-
-Paste this into your profile `README.md`. GitHub picks the light or dark version to match the reader’s theme. To show just one card, keep its `<picture>` block.
+Add this to your profile `README.md` and commit. Want just one card? Keep only its `<picture>` block.
 
 ```html
 <picture>
@@ -64,14 +68,16 @@ Paste this into your profile `README.md`. GitHub picks the light or dark version
 </picture>
 ```
 
-## Customize the cards
+The workflow checks for updates daily at 05:17 UTC and commits only changed cards. To refresh now, go to **Actions → Update notebook → Run workflow**.
 
-All inputs are optional. For example, to exclude two languages, replace the `Ruhannn/github-notebook-stats@v1` step with:
+## Options
+
+All inputs are optional. To hide a language, add `with:` under the action step:
 
 ```yaml
       - uses: Ruhannn/github-notebook-stats@v1
         with:
-          hide: 'HTML, CSS'
+          hide: GLSL
 ```
 
 | Input | Default | What it controls |
@@ -79,9 +85,10 @@ All inputs are optional. For example, to exclude two languages, replace the `Ruh
 | `username` | Repository owner | GitHub user to display. Set this explicitly in an organization repository. |
 | `hide` | None | Comma-separated languages to exclude before ranking. Names are case-insensitive. |
 | `output-dir` | `profile` | Folder inside the workspace. If you change it, update `git add` and the image paths too. |
-| `token` | `github.token` | Token used to read GitHub data. The workflow uses a separate checkout step to push changes. |
+| `token` | GitHub’s built-in token | Leave it out for public stats. Supply a read token to include private repositories. |
 
-### Include private repositories
+<details>
+<summary>Optional: include private repositories</summary>
 
 Create a [personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) with read access to the repositories you want to include. In your profile repository, open **Settings → Secrets and variables → Actions → New repository secret**. Save it as `PROFILE_STATS_TOKEN`, then use this step:
 
@@ -93,7 +100,21 @@ Create a [personal access token](https://docs.github.com/en/authentication/keepi
 
 Never paste the token directly into the workflow. Anyone who can view your profile repository can see the resulting totals and language breakdown.
 
-## What the numbers mean
+</details>
+
+<details>
+<summary>How are streaks and languages calculated?</summary>
 
 - **Streaks** count consecutive days with contributions in GitHub’s contribution calendar. If you haven’t contributed today, a streak through yesterday still counts.
 - **Languages** are ranked by bytes, not commits or time spent. The action considers the first 100 non-fork repositories owned by the user and visible to the token, with up to 10 languages per repository. Percentages are relative to the five largest languages left after exclusions.
+
+</details>
+
+<details>
+<summary>Why aren’t my cards showing up?</summary>
+
+- **No workflow run:** Check that the file is named `.github/workflows/notebook.yml` on the default branch and Actions is enabled. You can also start it manually from the **Actions** tab.
+- **Save cards failed:** Check that the workflow has `contents: write` and that branch rules allow the workflow to push.
+- **Broken images:** Open `profile/` in your repository. The folder and filenames must match the `src` and `srcset` paths in your README.
+
+</details>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="196" viewBox="0 0 840 196" role="img" aria-labelledby="title description">
   <title id="title">What I write</title>
-  <desc id="description">Top languages by code size: CSS 77.32%, HTML 22.43%, JavaScript 0.25%</desc>
+  <desc id="description">Top languages by code size: GLSL 48.49%, TypeScript 23.42%, JavaScript 14.10%, HTML 7.08%, CSS 6.91%</desc>
   <metadata>Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -111,27 +111,43 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <rect width="840" height="196" rx="20" fill="url(#grid)"/>
   <text class="heading" x="38" y="55">What I write</text>
   <g fill="#70a5fd">
-    <rect x="38.00" y="80" width="584.52" height="26" rx="6"/>
+    <rect x="38.00" y="80" width="362.70" height="26" rx="6"/>
     <g transform="translate(38.00 131)">
-      <rect x="4" y="4" width="104.00" height="34" rx="8" fill="#1a1b27" opacity=".22"/>
-      <rect width="104.00" height="34" rx="8"/>
-      <text class="badge" x="52.00" y="23" font-size="19.00">CSS 77.32%</text>
+      <rect x="4" y="4" width="112.00" height="34" rx="8" fill="#1a1b27" opacity=".22"/>
+      <rect width="112.00" height="34" rx="8"/>
+      <text class="badge" x="56.00" y="23" font-size="19.00">GLSL 48.49%</text>
     </g>
   </g>
   <g fill="#38bdae">
-    <rect x="626.52" y="80" width="169.61" height="26" rx="6"/>
-    <g transform="translate(154.00 131)">
-      <rect x="4" y="4" width="112.00" height="34" rx="8" fill="#1a1b27" opacity=".22"/>
-      <rect width="112.00" height="34" rx="8"/>
-      <text class="badge" x="56.00" y="23" font-size="19.00">HTML 22.43%</text>
+    <rect x="404.70" y="80" width="175.16" height="26" rx="6"/>
+    <g transform="translate(162.00 131)">
+      <rect x="4" y="4" width="160.00" height="34" rx="8" fill="#1a1b27" opacity=".22"/>
+      <rect width="160.00" height="34" rx="8"/>
+      <text class="badge" x="80.00" y="23" font-size="19.00">TypeScript 23.42%</text>
     </g>
   </g>
   <g fill="#bf91f3">
-    <rect x="800.12" y="80" width="1.88" height="26" rx="6"/>
-    <g transform="translate(278.00 131)">
-      <rect x="4" y="4" width="152.00" height="34" rx="8" fill="#1a1b27" opacity=".22"/>
-      <rect width="152.00" height="34" rx="8"/>
-      <text class="badge" x="76.00" y="23" font-size="19.00">JavaScript 0.25%</text>
+    <rect x="583.87" y="80" width="105.48" height="26" rx="6"/>
+    <g transform="translate(334.00 131)">
+      <rect x="4" y="4" width="160.00" height="34" rx="8" fill="#1a1b27" opacity=".22"/>
+      <rect width="160.00" height="34" rx="8"/>
+      <text class="badge" x="80.00" y="23" font-size="19.00">JavaScript 14.10%</text>
+    </g>
+  </g>
+  <g fill="#fb8c00">
+    <rect x="693.34" y="80" width="52.98" height="26" rx="6"/>
+    <g transform="translate(506.00 131)">
+      <rect x="4" y="4" width="104.00" height="34" rx="8" fill="#1a1b27" opacity=".22"/>
+      <rect width="104.00" height="34" rx="8"/>
+      <text class="badge" x="52.00" y="23" font-size="19.00">HTML 7.08%</text>
+    </g>
+  </g>
+  <g fill="#e6e7ed">
+    <rect x="750.32" y="80" width="51.68" height="26" rx="6"/>
+    <g transform="translate(622.00 131)">
+      <rect x="4" y="4" width="96.00" height="34" rx="8" fill="#1a1b27" opacity=".22"/>
+      <rect width="96.00" height="34" rx="8"/>
+      <text class="badge neutral" x="48.00" y="23" font-size="19.00">CSS 6.91%</text>
     </g>
   </g>
 </svg>

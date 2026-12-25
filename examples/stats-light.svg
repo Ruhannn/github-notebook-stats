@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="132" viewBox="0 0 840 132" role="img" aria-labelledby="title description">
-  <title id="title">GitHub stats for @octocat</title>
-  <desc id="description">Total contributions: 38. Current streak: 0d. Longest streak: 3d.</desc>
+  <title id="title">GitHub stats for @Ruhannn</title>
+  <desc id="description">Total contributions: 3,203. Current streak: 36d. Longest streak: 268d.</desc>
   <metadata>Copyright (c) 2010-2012 Patrick Wagesreiter (mail@patrickwagesreiter.at)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -108,11 +108,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <rect width="840" height="132" rx="12" fill="#e6e7ed"/>
   <rect width="840" height="132" rx="12" filter="url(#grain)" opacity=".055"/>
   <path d="M280 34v64 M560 34v64" stroke="#24292e" opacity=".18"/>
-  <text id="total" class="value" x="140" y="58">38</text>
+  <text id="total" class="value" x="140" y="58">3,203</text>
   <text x="140" y="102">Total contributions</text>
-  <text id="current" class="value" x="420" y="58">0d</text>
+  <text id="current" class="value" x="420" y="58">36d</text>
   <path d="M363 72Q412 66 478 69Q437 70 389 74" fill="none" stroke="#fb8c00" stroke-width="2.4" stroke-linecap="round"/>
   <text x="420" y="102">Current streak</text>
-  <text id="longest" class="value" x="700" y="58">3d</text>
+  <text id="longest" class="value" x="700" y="58">268d</text>
   <text x="700" y="102">Longest streak</text>
 </svg>
